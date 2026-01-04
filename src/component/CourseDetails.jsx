@@ -132,7 +132,7 @@ const CourseDetails = () => {
               </div>
 
               <h2 className="text-lg font-bold text-base-800 mb-1">{title}</h2>
-              <div className="flex items-center gap-2 w-fit px-2 rounded-[5px] bg-[#16a34a] text-[13px] text-base font-semibold">
+              <div className="flex items-center gap-2 w-fit px-2 rounded-[5px] bg-[#16a34a] text-[13px] text-white font-semibold">
                 <User className="h-4 w-4" />
                 <span>Created by {instructor.name || "Rahim"}</span>
               </div>
@@ -147,7 +147,7 @@ const CourseDetails = () => {
                     <Star className="w-4 h-4" />
                     Bestseller
                   </div>
-                  <div className="flex items-center gap-2 w-fit px-2 rounded-[5px] bg-[#4f46e5] text-[13px] text-base font-semibold">
+                  <div className="flex items-center gap-2 w-fit px-2 rounded-[5px] bg-[#4f46e5] text-[13px] text-white font-semibold">
                     <Clock className="h-4 w-4" />
                     <span>{duration}</span>
                   </div>
@@ -272,7 +272,7 @@ const CourseDetails = () => {
 
               <div
                 onClick={handelSubmit}
-                className="btn bg-violet-600 hover:bg-violet-700 text-base text-sm font-semibold px-3 py-1 rounded-lg transition-all duration-300"
+                className="btn bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold px-3 py-1 rounded-lg transition-all duration-300"
               >
                 {!isEnrolled ? "enroll now" : "cancel enroll"}
               </div>

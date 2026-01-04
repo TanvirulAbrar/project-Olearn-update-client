@@ -57,7 +57,7 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* Search Bar - Desktop */}
+            {/* Search Bar  */}
             <div className="hidden md:flex flex-1 max-w-xl mx-8">
               <div className="relative w-full">
                 <input

@@ -18,7 +18,7 @@ const Login = () => {
     signinWthGoogle()
       .then(() => {
         toast("successful", {
-          style: { backgroundColor: "#9333ea", color: "base" },
+          style: { backgroundColor: "#9333ea", color: "white" },
           progressStyle: { background: "#c79cff" },
         });
         navigate(location.state || "/");
@@ -90,7 +90,6 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Remember / Forgot */}
         <div className="flex justify-between items-center text-sm">
           <label className="flex items-center gap-2">
             <input type="checkbox" />
