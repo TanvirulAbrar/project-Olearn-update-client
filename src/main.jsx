@@ -23,6 +23,7 @@ import UpdateCourse from "./component/UpdateCourse.jsx";
 import Loading from "./component/Loading.jsx";
 import HomeSkeleton from "./component/skeleton/HomeSkeleton.jsx";
 import ThemeProvider from "./context/ThemeProvider.jsx";
+import Legal from "./component/legals/Legal.jsx";
 // import { addressOfServer } from "./component/address.js";
 
 const router = createBrowserRouter([
@@ -90,7 +91,6 @@ const router = createBrowserRouter([
         ],
       },
 
-      {},
       {
         path: "/updateCourse/:id",
         element: (
@@ -98,6 +98,13 @@ const router = createBrowserRouter([
             <UpdateCourse></UpdateCourse>
           </PrivateRout>
         ),
+        // loader: ({ params }) =>
+        //   fetch(`${addressOfServer}/courses/${params.id}`),
+        hydrateFallbackElement: <Loading></Loading>,
+      },
+      {
+        path: "/legal/:d",
+        element: <Legal></Legal>,
         // loader: ({ params }) =>
         //   fetch(`${addressOfServer}/courses/${params.id}`),
         hydrateFallbackElement: <Loading></Loading>,

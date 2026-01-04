@@ -1,86 +1,220 @@
+import React from "react";
 import { motion } from "framer-motion";
 import { NavLink, useNavigate } from "react-router";
-import { Facebook, Twitter, Instagram, Linkedin, X } from "lucide-react";
-import logo from "../assets/logo.png";
 import { FaXTwitter } from "react-icons/fa6";
+import {
+  Facebook,
+  Twitter,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+} from "lucide-react";
 import LogoButton from "./LogoButton";
+import { toast } from "react-toastify"; // Assuming you have react-toastify installed
+import { Link } from "react-scroll";
+
 const Footer = () => {
   const navigate = useNavigate();
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    if (email) {
+      toast.success("Thank you for subscribing! 🎉");
+      e.target.reset();
+    } else {
+      toast.error("Please enter a valid email.");
+    }
+  };
+
   const fadeUp = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
   };
+
   return (
     <motion.footer
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      variants={{
-        visible: { transition: { staggerChildren: 0.1 } },
-      }}
+      variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+      className="relative bg-gradient-to-t from-gray-900 to-gray-800 text-gray-300 overflow-hidden"
     >
-      <motion.footer
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={{
-          visible: { transition: { staggerChildren: 0.1 } },
-        }}
-        className="footer md:footer-horizontal bg-base-200 text-base-content p-10"
-      >
-        <motion.nav
-          variants={fadeUp}
-          className="max-w-[200px]  flex flex-col gap-2.5"
-        >
-          <LogoButton></LogoButton>
-          <p>an online learning platform</p>
-        </motion.nav>
-        <motion.nav variants={fadeUp}>
-          <h6 className="footer-title font-bold">Services</h6>
-          <a className="link link-hover">Branding</a>
-          <a className="link link-hover">Design</a>
-          <a className="link link-hover">Marketing</a>
-          <a className="link link-hover">Advertisement</a>
-        </motion.nav>
-        <motion.nav variants={fadeUp}>
-          <h6 className="footer-title font-bold">Company</h6>
-          <a className="link link-hover">About us</a>
-          <a className="link link-hover">Contact</a>
-          <a className="link link-hover">Jobs</a>
-          <a className="link link-hover">Press kit</a>
-        </motion.nav>
-        <motion.nav variants={fadeUp}>
-          <h6 className="footer-title font-bold">Legal</h6>
-          <a className="link link-hover">Terms of use</a>
-          <a className="link link-hover">Privacy policy</a>
-          <a className="link link-hover">Cookie policy</a>
-        </motion.nav>
-        <motion.form variants={fadeUp}>
-          <h6 className="footer-title  font-bold">Newsletter</h6>
-          <fieldset className="max-w-80">
-            <label>Enter your email address</label>
-            <div className="join">
-              <input
-                type="text"
-                placeholder="username@site.com"
-                className="input input-bordered join-item"
-              />
-              <button className="btn btn-primary join-item">Subscribe</button>
-            </div>
-          </fieldset>
-          <div className="flex gap-3">
-            <Facebook className="h-5 w-5 hover:text-[#169750] transition-colors" />
-            <FaXTwitter className="h-5 w-5 hover:text-[#169750] transition-colors" />
-            <Instagram className="h-5 w-5 hover:text-[#169750] transition-colors" />
-            <Linkedin className="h-5 w-5 hover:text-[#169750] transition-colors" />
+      {/* Subtle glass overlay pattern */}
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/20 via-purple-600/20 to-pink-600/20"></div>
+      </div>
+
+      <div className="relative bg-white/5 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-6 py-16 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            {/* Logo & Description */}
+            <motion.div variants={fadeUp} className="lg:col-span-1">
+              <LogoButton />
+              <p className="mt-4 text-gray-400 max-w-xs">
+                O-Learn: Your gateway to mastering in-demand skills with
+                expert-led online courses.
+              </p>
+
+              {/* Contact Info */}
+              <div className="mt-8 space-y-4">
+                <div className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-indigo-400" />
+                  <a
+                    href="mailto:support@o-learn.com"
+                    className="hover:text-white transition"
+                  >
+                    support@o-learn.com
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 text-indigo-400" />
+                  <a
+                    href="tel:+1234567890"
+                    className="hover:text-white transition"
+                  >
+                    +1 (234) 567-890
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-indigo-400" />
+                  <span>Dhaka, Bangladesh</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Quick Links */}
+            <motion.nav variants={fadeUp}>
+              <h6 className="footer-title text-white mb-4">Quick Links</h6>
+              <NavLink to="/" className="link link-hover block mb-2">
+                Home
+              </NavLink>
+              <NavLink to="/courses" className="link link-hover block mb-2">
+                All Courses
+              </NavLink>
+              <NavLink to="/instructors" className="link link-hover block mb-2">
+                Instructors
+              </NavLink>
+              <NavLink to="/dashboard" className="link link-hover block mb-2">
+                Dashboard
+              </NavLink>
+            </motion.nav>
+
+            {/* Company */}
+            <motion.nav variants={fadeUp}>
+              <h6 className="footer-title text-white mb-4">Company</h6>
+              <NavLink to="/about" className="link link-hover block mb-2">
+                About Us
+              </NavLink>
+              <NavLink to="/contact" className="link link-hover block mb-2">
+                Contact
+              </NavLink>
+              <NavLink to="/careers" className="link link-hover block mb-2">
+                Careers
+              </NavLink>
+              <NavLink to="/blog" className="link link-hover block mb-2">
+                Blog
+              </NavLink>
+            </motion.nav>
+
+            {/* Legal */}
+            <motion.nav variants={fadeUp}>
+              <h6 className="footer-title text-white mb-4">Legal</h6>
+              <NavLink to="/legal/terms" className="link link-hover block mb-2">
+                Terms of Use
+              </NavLink>
+              <NavLink
+                to="/legal/privacy"
+                className="link link-hover block mb-2"
+              >
+                Privacy Policy
+              </NavLink>
+              <NavLink
+                to="/legal/cookies"
+                className="link link-hover block mb-2"
+              >
+                Cookie Policy
+              </NavLink>
+              <Link
+                onClick={() => {
+                  navigate("/legal/cookies");
+                }}
+                to="refund"
+                className="link link-hover block mb-2"
+              >
+                Refund Policy
+              </Link>
+            </motion.nav>
+
+            {/* Newsletter & Social */}
+            <motion.div variants={fadeUp}>
+              <h6 className="footer-title text-white mb-4">Stay Updated</h6>
+              <p className="text-gray-400 mb-6">
+                Get new course alerts, free resources & exclusive offers.
+              </p>
+
+              <form onSubmit={handleNewsletterSubmit} className="space-y-4">
+                <div className="join w-full">
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    className="input input-bordered join-item w-full bg-white/10 border-white/20 placeholder-gray-500 focus:border-indigo-400"
+                    required
+                  />
+                  <button type="submit" className="btn btn-primary join-item">
+                    <Send className="w-5 h-5" />
+                  </button>
+                </div>
+              </form>
+
+              <div className="flex gap-6 mt-8">
+                <a
+                  href="https://facebook.com/o-learn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                >
+                  <Facebook className="w-6 h-6" />
+                </a>
+                <a
+                  href="https://twitter.com/o_learn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                >
+                  <FaXTwitter className="w-6 h-6" />
+                </a>
+                <a
+                  href="https://instagram.com/o.learn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                >
+                  <Instagram className="w-6 h-6" />
+                </a>
+                <a
+                  href="https://linkedin.com/company/o-learn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                >
+                  <Linkedin className="w-6 h-6" />
+                </a>
+              </div>
+            </motion.div>
           </div>
-        </motion.form>
-      </motion.footer>
-      <footer className="footer sm:footer-horizontal footer-center bg-base-300 text-base-content p-4">
-        <aside>
-          <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
-        </aside>
-      </footer>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="border-t border-white/10 py-6 text-center">
+          <p className="text-gray-500 text-sm">
+            Copyright © {new Date().getFullYear()} O-Learn. All rights reserved.
+          </p>
+        </div>
+      </div>
     </motion.footer>
   );
 };
