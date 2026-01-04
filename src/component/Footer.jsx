@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink } from "react-router";
 import { FaXTwitter } from "react-icons/fa6";
 import {
   Facebook,
@@ -13,11 +13,9 @@ import {
   Send,
 } from "lucide-react";
 import LogoButton from "./LogoButton";
-import { toast } from "react-toastify"; // Assuming you have react-toastify installed
-import { Link } from "react-scroll";
+import { toast } from "react-toastify";
 
 const Footer = () => {
-  const navigate = useNavigate();
   const handleNewsletterSubmit = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
@@ -105,16 +103,28 @@ const Footer = () => {
             {/* Company */}
             <motion.nav variants={fadeUp}>
               <h6 className="footer-title text-white mb-4">Company</h6>
-              <NavLink to="/about" className="link link-hover block mb-2">
+              <NavLink
+                to="/company/about"
+                className="link link-hover block mb-2"
+              >
                 About Us
               </NavLink>
-              <NavLink to="/contact" className="link link-hover block mb-2">
+              <NavLink
+                to="/company/contact"
+                className="link link-hover block mb-2"
+              >
                 Contact
               </NavLink>
-              <NavLink to="/careers" className="link link-hover block mb-2">
+              <NavLink
+                to="/company/careers"
+                className="link link-hover block mb-2"
+              >
                 Careers
               </NavLink>
-              <NavLink to="/blog" className="link link-hover block mb-2">
+              <NavLink
+                to="/company/blog"
+                className="link link-hover block mb-2"
+              >
                 Blog
               </NavLink>
             </motion.nav>
@@ -137,15 +147,12 @@ const Footer = () => {
               >
                 Cookie Policy
               </NavLink>
-              <Link
-                onClick={() => {
-                  navigate("/legal/cookies");
-                }}
-                to="refund"
+              <NavLink
+                to="/legal/refund"
                 className="link link-hover block mb-2"
               >
                 Refund Policy
-              </Link>
+              </NavLink>
             </motion.nav>
 
             {/* Newsletter & Social */}

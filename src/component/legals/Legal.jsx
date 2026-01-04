@@ -27,7 +27,7 @@ const Legal = () => {
   useEffect(() => {
     const target =
       id || (location.hash ? location.hash.replace("#", "") : null);
-
+    console.log(target);
     if (!target) return;
 
     requestAnimationFrame(() => {
@@ -164,21 +164,21 @@ const Legal = () => {
       {/*  Policy Sections */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 space-y-32">
-          <ScrollElement name="terms">
+          <div id="terms">
             <Terms />
-          </ScrollElement>
+          </div>
 
-          <ScrollElement name="privacy">
+          <div id="privacy">
             <Privacy />
-          </ScrollElement>
+          </div>
 
-          <ScrollElement name="cookies">
+          <div id="cookies">
             <Cookies />
-          </ScrollElement>
+          </div>
 
-          <ScrollElement name="refund">
+          <div id="refund">
             <Refund />
-          </ScrollElement>
+          </div>
         </div>
       </section>
 
