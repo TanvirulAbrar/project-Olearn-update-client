@@ -25,6 +25,7 @@ import HomeSkeleton from "./component/skeleton/HomeSkeleton.jsx";
 import ThemeProvider from "./context/ThemeProvider.jsx";
 import Legal from "./component/legals/Legal.jsx";
 import Company from "./component/Company/Company.jsx";
+import DashboardOverview from "./component/DashboardOverview.jsx";
 // import { addressOfServer } from "./component/address.js";
 
 const router = createBrowserRouter([
@@ -71,22 +72,24 @@ const router = createBrowserRouter([
         hydrateFallbackElement: <Loading></Loading>,
         children: [
           {
-            index: true,
-            path: "/dashboard",
+            // index: true,
+            path: "overview",
+            element: <DashboardOverview></DashboardOverview>,
+            hydrateFallbackElement: <Loading></Loading>,
+          },
+          {
+            path: "myAddedCourse",
             element: <MyAddedCourse></MyAddedCourse>,
-            // loader: () => fetch(`${addressOfServer}/courses`),
             hydrateFallbackElement: <Loading></Loading>,
           },
           {
-            path: "/dashboard/myEnrolledCourse",
+            path: "myEnrolledCourse",
             element: <MyEnrolledCourse></MyEnrolledCourse>,
-            // loader: () => fetch(`${addressOfServer}/courses`),
             hydrateFallbackElement: <Loading></Loading>,
           },
           {
-            path: "/dashboard/addCourse",
+            path: "addCourse",
             element: <AddCourse></AddCourse>,
-            // loader: () => fetch(`${addressOfServer}/courses`),
             hydrateFallbackElement: <Loading></Loading>,
           },
         ],

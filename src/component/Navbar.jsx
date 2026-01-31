@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useLocation, useNavigate } from "react-router";
 import {
   Search,
   ShoppingCart,
@@ -11,13 +11,22 @@ import {
   Home,
   BookOpen,
   LayoutDashboard,
+  X,
+  LogOut,
+  User as UserIcon,
+  Settings,
 } from "lucide-react";
 import LogoButton from "./LogoButton";
 import useAuth from "../hooks/useAuth";
 import ThemeSwitch from "../themes/ThemeSwitch";
 import ThemeButton from "../themes/ThemeButton";
+import useTheme from "../hooks/useTheme";
 
 const Navbar = () => {
+  const location = useLocation();
+  const isDashboard = location.pathname.startsWith("/dashboard");
+  if (isDashboard) return null;
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const { user, signoutUser } = useAuth();
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
@@ -32,53 +41,45 @@ const Navbar = () => {
   };
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 bg-base-200 shadow-md z-50">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-base/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <div className="flex items-center">
-              <LogoButton></LogoButton>
-
-              {/*  */}
-              <div className="hidden md:block ml-8 relative">
-                <ThemeSwitch></ThemeSwitch>
-
-                {isCategoriesOpen && (
-                  <div
-                    onMouseEnter={() => setIsCategoriesOpen(true)}
-                    onMouseLeave={() => setIsCategoriesOpen(false)}
-                    className="absolute top-full left-0 mt-2 w-64 bg-base rounded-md shadow-lg py-2 border"
-                  >
-                    <div className="px-4 py-2 text-sm text-base-500">
-                      Explore categories...
-                    </div>
-                  </div>
-                )}
+            <div className="flex items-center gap-8">
+              <div className="flex items-center">
+                <span className="text-3xl font-extrabold text-purple-600">
+                  Olearn
+                </span>
+                <div className="ml-4">
+                  <ThemeSwitch />
+                </div>
               </div>
             </div>
 
             {/* Search Bar  */}
-            <div className="hidden md:flex flex-1 max-w-xl mx-8">
-              <div className="relative w-full">
+            <div className="hidden md:flex flex-1 max-w-md mx-8">
+              <div className="relative w-full group">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <Search className="h-4 w-4 text-slate-400 group-focus-within:text-purple-600 transition-colors" />
+                </div>
                 <input
                   type="text"
                   placeholder="Search for anything"
-                  className="w-full pl-12 pr-4 py-3 bg-base-100 rounded-full border border-base-300 focus:outline-none focus:border-purple-600 focus:bg-base transition"
+                  className="w-full pl-10 pr-4 py-2.5 bg-base-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-600 focus:border-transparent outline-none transition-all text-sm"
                 />
-                <Search className="absolute left-4 top-3.5 h-5 w-5 text-base-500" />
               </div>
             </div>
 
             <div className="flex items-center space-x-6">
-              <ul className="hidden lg:flex items-center space-x-6 list-none">
+              <ul className="hidden lg:flex items-center space-x-8 list-none">
                 <li>
                   <NavLink
                     to="/"
                     className={({ isActive }) =>
-                      `nav-item flex items-center space-x-2 font-semibold transition ${
+                      `flex items-center gap-1 text-sm font-medium transition ${
                         isActive
                           ? "text-purple-600"
-                          : "text-base-900  hover:text-purple-600"
+                          : "text-slate-600 dark:text-slate-300 hover:text-purple-600"
                       }`
                     }
                   >
@@ -90,10 +91,10 @@ const Navbar = () => {
                   <NavLink
                     to="/courses"
                     className={({ isActive }) =>
-                      `nav-item flex items-center space-x-2 font-semibold transition ${
+                      `flex items-center gap-1 text-sm font-medium transition ${
                         isActive
                           ? "text-purple-600"
-                          : "text-base-900 hover:text-purple-600"
+                          : "text-slate-600 dark:text-slate-300 hover:text-purple-600"
                       }`
                     }
                   >
@@ -105,10 +106,10 @@ const Navbar = () => {
                   <NavLink
                     to="/dashboard"
                     className={({ isActive }) =>
-                      `nav-item flex items-center space-x-2 font-semibold transition ${
+                      `flex items-center gap-1 text-sm font-medium transition ${
                         isActive
                           ? "text-purple-600"
-                          : "text-base-900 hover:text-purple-600"
+                          : "text-slate-600 dark:text-slate-300 hover:text-purple-600"
                       }`
                     }
                   >
@@ -118,183 +119,180 @@ const Navbar = () => {
                 </li>
               </ul>
 
-              {/* Icons */}
-              <div className="hidden md:flex items-center space-x-4">
-                <NavLink to="/cart" className="p-2 hover:bg-base-100 rounded">
-                  <ShoppingCart className="h-6 w-6" />
-                </NavLink>
-                <NavLink
-                  to="/wishlist"
-                  className="p-2 hover:bg-base-100 rounded"
-                >
-                  <Heart className="h-6 w-6" />
-                </NavLink>
-                <NavLink
-                  to="/notifications"
-                  className="p-2 hover:bg-base-100 rounded relative"
-                >
-                  <Bell className="h-6 w-6" />
-                  <span className="absolute top-1 right-1 h-2 w-2 bg-red-500 rounded-full"></span>
-                </NavLink>
-              </div>
+              <div className="flex items-center gap-4">
+                {user ? (
+                  <div className="dropdown dropdown-end">
+                    <div
+                      tabIndex={0}
+                      role="button"
+                      className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 to-blue-400 p-0.5 shadow-md hover:scale-105 transition-transform"
+                    >
+                      <img
+                        alt="Profile"
+                        className="rounded-full w-full h-full object-cover border-2 border-white dark:border-slate-900"
+                        src={user.photoURL || "/profile.png"}
+                      />
+                    </div>
+                    <ul
+                      tabIndex={0}
+                      className={`dropdown-content z-[1] menu p-4 shadow-2xl ${
+                        theme === "dark" ? "bg-gray-800" : "bg-white"
+                      } dark:bg-slate-800 rounded-[1.5rem] w-64 mt-4 border border-slate-100 dark:border-slate-700 animate-in fade-in slide-in-from-top-2 duration-200`}
+                    >
+                      <div className="flex items-center gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-slate-700">
+                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-purple-100 dark:border-purple-900/30">
+                          <img
+                            src={user.photoURL || "/profile.png"}
+                            alt="avatar"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="flex flex-col overflow-hidden">
+                          <span className="font-bold text-slate-900 dark:text-white truncate">
+                            {user.displayName || "User"}
+                          </span>
+                          <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            {user.email}
+                          </span>
+                        </div>
+                      </div>
 
-              <div className="hidden md:flex items-center space-x-3">
-                {!user && (
-                  <div
-                    onClick={() => navigate("/login")}
-                    className="px-4 py-2 bg-purple-600 text-white font-medium rounded hover:bg-purple-700 transition"
-                  >
-                    Log in
+                      <li>
+                        <NavLink
+                          to="/dashboard"
+                          className="flex items-center gap-3 py-3 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 text-slate-700 dark:text-slate-200 group"
+                        >
+                          <LayoutDashboard
+                            size={18}
+                            className="text-purple-600"
+                          />
+                          <span className="font-medium">My Dashboard</span>
+                        </NavLink>
+                      </li>
+                      <li>
+                        <button className="flex items-center gap-3 py-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+                          <Settings size={18} className="text-slate-400" />
+                          <span className="font-medium">Settings</span>
+                        </button>
+                      </li>
+
+                      <div className="mt-4 pt-2 border-t border-slate-100 dark:border-slate-700">
+                        <button
+                          onClick={handelsignoutUser}
+                          className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-red-50 dark:bg-red-900/10 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/20 transition-colors group"
+                        >
+                          <LogOut
+                            size={18}
+                            className="group-hover:translate-x-1 transition-transform"
+                          />
+                          <span className="font-bold uppercase tracking-wider text-xs">
+                            Logout
+                          </span>
+                        </button>
+                      </div>
+                    </ul>
+                  </div>
+                ) : (
+                  <div className="hidden md:flex items-center space-x-3">
+                    <button
+                      onClick={() => navigate("/login")}
+                      className="px-4 py-2 text-purple-600 font-medium hover:text-purple-700 transition"
+                    >
+                      Log in
+                    </button>
+                    <button
+                      onClick={() => navigate("/register")}
+                      className="px-4 py-2 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition shadow-lg shadow-purple-200 dark:shadow-none"
+                    >
+                      Sign up
+                    </button>
                   </div>
                 )}
-              </div>
 
-              {
                 <button
-                  className={`w-fit ${!user && "hidden"} `}
-                  popoverTarget="popover-1"
-                  style={{ anchorName: "--anchor-1" }}
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="md:hidden p-2 text-slate-600 dark:text-slate-300"
                 >
-                  <div
-                    tabIndex={0}
-                    role="button"
-                    className="btn btn-ghost btn-circle avatar"
-                  >
-                    <div className="w-10 rounded-full">
-                      {user && (
-                        <img
-                          alt="Tailwind CSS Navbar component"
-                          src={user.photoURL}
-                        />
-                      )}
-                      {user && !user.photoURL && (
-                        <img
-                          alt="Tailwind CSS Navbar component"
-                          src={"/profile.png"}
-                        />
-                      )}
-                    </div>
-                  </div>
+                  <Menu className="h-7 w-7" />
                 </button>
-              }
-              {user && (
-                <ul
-                  className={`w-fit ${
-                    !user && "hidden"
-                  } translate-x-[-50%] dropdown menu  rounded-box bg-base-100 shadow-sm`}
-                  popover="auto"
-                  id="popover-1"
-                  style={{ positionAnchor: "--anchor-1" }}
-                >
-                  {user && (
-                    <li>
-                      <a>{user.displayName}</a>
-                    </li>
-                  )}
-                  <li>
-                    {user ? (
-                      <a onClick={handelsignoutUser} className="">
-                        Logout{" "}
-                      </a>
-                    ) : (
-                      <NavLink to={"/login"} className={"text-white"}>
-                        login
-                      </NavLink>
-                    )}
-                  </li>
-
-                  {!user && (
-                    <li>
-                      <NavLink to={"/register"} className={"text-white"}>
-                        signin
-                      </NavLink>
-                    </li>
-                  )}
-                </ul>
-              )}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden p-2"
-              >
-                <Menu className="h-7 w-7" />
-              </button>
-            </div>
-          </div>
-
-          <div className="md:hidden pb-3 px-4">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search"
-                className="w-full pl-10 pr-4 py-2 bg-base-100 rounded-full border border-base-300"
-              />
-              <Search className="absolute left-3 top-2.5 h-5 w-5 text-base-500" />
+              </div>
             </div>
           </div>
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-base border-t relative">
-            <button
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute top-2 right-4 text-xl font-bold p-1 rounded hover:bg-gray-200"
-              aria-label="Close menu"
-            >
-              &times;
-            </button>
-            <div className="px-4 pt-4 space-y-4">
-              <ThemeButton></ThemeButton>
-            </div>
-            <div className="px-4 py-4 space-y-4">
+          <div className="md:hidden bg-base dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 shadow-xl transition-colors duration-300">
+            <div className="px-4 py-6 space-y-4">
+              <div className="flex justify-between items-center mb-4">
+                <ThemeSwitch />
+                <button
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-slate-400 hover:text-slate-600"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
               <NavLink
                 to="/"
-                className="flex items-center space-x-3 font-medium"
+                className="flex items-center space-x-3 text-slate-600 dark:text-slate-300 font-medium p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                <Home size={18} />
+                <Home size={20} />
                 <span>Home</span>
               </NavLink>
               <NavLink
                 to="/courses"
-                className="flex items-center space-x-3 font-medium"
+                className="flex items-center space-x-3 text-slate-600 dark:text-slate-300 font-medium p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                <BookOpen size={18} />
+                <BookOpen size={20} />
                 <span>Courses</span>
               </NavLink>
               <NavLink
                 to="/dashboard"
-                className="flex items-center space-x-3 font-medium"
+                className="flex items-center space-x-3 text-slate-600 dark:text-slate-300 font-medium p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                <LayoutDashboard size={18} />
+                <LayoutDashboard size={20} />
                 <span>Dashboard</span>
               </NavLink>
 
-              <div className="flex space-x-4 pt-4">
-                {!user && (
-                  <NavLink
-                    to="/login"
-                    className="flex-1 py-2 text-center border border-base-900 rounded font-medium"
-                    onClick={() => setIsMobileMenuOpen(false)}
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                {!user ? (
+                  <>
+                    <NavLink
+                      to="/login"
+                      className="block w-full py-3 text-center text-purple-600 font-bold border border-purple-600 rounded-xl"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Log in
+                    </NavLink>
+                    <NavLink
+                      to="/register"
+                      className="block w-full py-3 text-center bg-purple-600 text-white font-bold rounded-xl shadow-lg shadow-purple-200 dark:shadow-none"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Sign up
+                    </NavLink>
+                  </>
+                ) : (
+                  <button
+                    onClick={(e) => {
+                      handelsignoutUser(e);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="block w-full py-3 text-center text-red-500 font-bold border border-red-200 rounded-xl"
                   >
-                    Log in
-                  </NavLink>
+                    Logout
+                  </button>
                 )}
-                <NavLink
-                  to="/signup"
-                  className="flex-1 py-2 text-center bg-purple-600 text-base rounded font-medium"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Sign up
-                </NavLink>
               </div>
             </div>
           </div>
         )}
       </nav>
 
-      <div className="h-20 md:h-16"></div>
+      <div className="h-20"></div>
     </>
   );
 };

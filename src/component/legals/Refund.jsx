@@ -1,15 +1,23 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { DollarSign, Clock, CheckCircle, AlertCircle } from "lucide-react";
+import useTheme from "../../hooks/useTheme";
 
 const Refund = () => {
+  const { theme } = useTheme();
   const fadeUp = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-16">
+    <div
+      className={`${
+        theme === "dark"
+          ? "bg-base"
+          : "bg-gradient-to-b from-gray-50 to-white py-16"
+      }min-h-screen  `}
+    >
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: -30 }}
@@ -17,7 +25,11 @@ const Refund = () => {
           className="text-center mb-16"
         >
           <DollarSign className="w-20 h-20 mx-auto text-indigo-600 mb-6" />
-          <h1 className="text-5xl font-extrabold text-gray-900 mb-4">
+          <h1
+            className={`${
+              theme === "dark" ? "text-white" : "text-gray-900"
+            } text-5xl font-extrabold mb-4`}
+          >
             Refund Policy
           </h1>
           <p className="text-xl text-gray-600">
@@ -30,7 +42,7 @@ const Refund = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="bg-white rounded-3xl shadow-xl p-10 space-y-12"
+          className="bg-base rounded-3xl shadow-xl p-10 space-y-12"
         >
           <section>
             <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center">
@@ -87,7 +99,11 @@ const Refund = () => {
             </p>
           </section>
 
-          <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center">
+          <div
+            className={`${
+              theme === "dark" ? "bg-base" : "bg-green-50"
+            } border border-green-200 rounded-2xl p-8 text-center`}
+          >
             <p className="text-xl font-semibold text-green-800">
               Your satisfaction is our priority — learn with confidence!
             </p>

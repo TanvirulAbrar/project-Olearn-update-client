@@ -14,83 +14,39 @@ import {
   ChevronRight,
   ChartNoAxesCombined,
 } from "lucide-react";
+import useTheme from "../../hooks/useTheme";
+
 const WhyChooseUs = () => {
+  const { theme } = useTheme();
   return (
-    <section className="py-16 bg-base-50">
-      <div className="max-w-6xl mx-auto px-5 text-center">
-        <h2 className="text-3xl font-bold text-base-800 mb-6">Why Choose Us</h2>
-
-        <div className="flex flex-col md:flex-row justify-center items-center gap-5 mb-10">
-          {[
-            {
-              icon: <Globe className="h-6 w-6 text-blue-500" />,
-              text: "Trusted by 17,000+ companies worldwide",
-            },
-            {
-              icon: <Users className="h-6 w-6 text-green-500" />,
-              text: "Millions of learners",
-            },
-            {
-              icon: <ShieldCheck className="h-6 w-6 text-yellow-500" />,
-              text: "Industry-leading instructors",
-            },
-          ].map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.5, delay: i * 0.2 }}
-              className="flex items-center gap-3 bg-base px-5 py-3 rounded-2xl shadow-sm border border-base-100 hover:shadow-md transition-all"
-            >
-              {item.icon}
-              <p className="text-base-700 font-medium">{item.text}</p>
-            </motion.div>
-          ))}
+    <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center border-t border-slate-100 dark:border-slate-800 bg-base dark:bg-slate-900">
+      <h2
+        className={`text-4xl font-extrabold ${
+          theme === "dark" ? "text-white" : "text-slate-900"
+        } mb-6`}
+      >
+        Why Choose Us
+      </h2>
+      <p
+        className={`${
+          theme === "dark" ? "text-slate-400" : "text-slate-500"
+        } text-lg mb-12`}
+      >
+        Trusted by leading global companies and thousands of students
+      </p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 grayscale opacity-60 dark:invert">
+        <div className="flex justify-center items-center h-12 text-2xl font-bold text-slate-400">
+          GOOGLE
         </div>
-
-        <p className="text-base-600 mb-6">
-          Trusted by leading global companies
-        </p>
-
-        <motion.div
-          className="flex flex-wrap justify-center gap-10 text-base-500 text-sm font-medium"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            className="flex flex-col items-center"
-          >
-            <Building2 className="h-8 w-8 text-blue-600" />
-            <span>Volkswagen</span>
-          </motion.div>
-
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            className="flex flex-col items-center"
-          >
-            <Network className="h-8 w-8 text-sky-500" />
-            <span>Samsung</span>
-          </motion.div>
-
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            className="flex flex-col items-center"
-          >
-            <Globe className="h-8 w-8 text-cyan-600" />
-            <span>Cisco</span>
-          </motion.div>
-
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            className="flex flex-col items-center"
-          >
-            <Landmark className="h-8 w-8 text-purple-500" />
-            <span>Vimeo</span>
-          </motion.div>
-        </motion.div>
+        <div className="flex justify-center items-center h-12 text-2xl font-bold text-slate-400">
+          MICROSOFT
+        </div>
+        <div className="flex justify-center items-center h-12 text-2xl font-bold text-slate-400">
+          NETFLIX
+        </div>
+        <div className="flex justify-center items-center h-12 text-2xl font-bold text-slate-400">
+          META
+        </div>
       </div>
     </section>
   );

@@ -16,213 +16,101 @@ import LogoButton from "./LogoButton";
 import { toast } from "react-toastify";
 
 const Footer = () => {
-  const handleNewsletterSubmit = (e) => {
-    e.preventDefault();
-    const email = e.target.email.value;
-    if (email) {
-      toast.success("Thank you for subscribing! 🎉");
-      e.target.reset();
-    } else {
-      toast.error("Please enter a valid email.");
-    }
-  };
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
-
   return (
-    <motion.footer
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-      className="relative bg-gradient-to-t from-gray-900 to-gray-800 text-gray-300 overflow-hidden"
-    >
-      {/* Subtle glass overlay pattern */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/20 via-purple-600/20 to-pink-600/20"></div>
-      </div>
-
-      <div className="relative bg-white/5 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6 py-16 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-            {/* Logo & Description */}
-            <motion.div variants={fadeUp} className="lg:col-span-1">
-              <LogoButton />
-              <p className="mt-4 text-gray-400 max-w-xs">
-                O-Learn: Your gateway to mastering in-demand skills with
-                expert-led online courses.
-              </p>
-
-              {/* Contact Info */}
-              <div className="mt-8 space-y-4">
-                <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-indigo-400" />
-                  <a
-                    href="mailto:support@o-learn.com"
-                    className="hover:text-white transition"
-                  >
-                    support@o-learn.com
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-indigo-400" />
-                  <a
-                    href="tel:+1234567890"
-                    className="hover:text-white transition"
-                  >
-                    +1 (234) 567-890
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-5 h-5 text-indigo-400" />
-                  <span>Dhaka, Bangladesh</span>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Quick Links */}
-            <motion.nav variants={fadeUp}>
-              <h6 className="footer-title text-white mb-4">Quick Links</h6>
-              <NavLink to="/" className="link link-hover block mb-2">
-                Home
-              </NavLink>
-              <NavLink to="/courses" className="link link-hover block mb-2">
-                All Courses
-              </NavLink>
-              <NavLink to="/instructors" className="link link-hover block mb-2">
-                Instructors
-              </NavLink>
-              <NavLink to="/dashboard" className="link link-hover block mb-2">
-                Dashboard
-              </NavLink>
-            </motion.nav>
-
-            {/* Company */}
-            <motion.nav variants={fadeUp}>
-              <h6 className="footer-title text-white mb-4">Company</h6>
-              <NavLink
-                to="/company/about"
-                className="link link-hover block mb-2"
-              >
-                About Us
-              </NavLink>
-              <NavLink
-                to="/company/contact"
-                className="link link-hover block mb-2"
-              >
-                Contact
-              </NavLink>
-              <NavLink
-                to="/company/careers"
-                className="link link-hover block mb-2"
-              >
-                Careers
-              </NavLink>
-              <NavLink
-                to="/company/blog"
-                className="link link-hover block mb-2"
-              >
-                Blog
-              </NavLink>
-            </motion.nav>
-
-            {/* Legal */}
-            <motion.nav variants={fadeUp}>
-              <h6 className="footer-title text-white mb-4">Legal</h6>
-              <NavLink to="/legal/terms" className="link link-hover block mb-2">
-                Terms of Use
-              </NavLink>
-              <NavLink
-                to="/legal/privacy"
-                className="link link-hover block mb-2"
-              >
-                Privacy Policy
-              </NavLink>
-              <NavLink
-                to="/legal/cookies"
-                className="link link-hover block mb-2"
-              >
-                Cookie Policy
-              </NavLink>
-              <NavLink
-                to="/legal/refund"
-                className="link link-hover block mb-2"
-              >
-                Refund Policy
-              </NavLink>
-            </motion.nav>
-
-            {/* Newsletter & Social */}
-            <motion.div variants={fadeUp}>
-              <h6 className="footer-title text-white mb-4">Stay Updated</h6>
-              <p className="text-gray-400 mb-6">
-                Get new course alerts, free resources & exclusive offers.
-              </p>
-
-              <form onSubmit={handleNewsletterSubmit} className="space-y-4">
-                <div className="join w-full">
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="your@email.com"
-                    className="input input-bordered join-item w-full bg-white/10 border-white/20 placeholder-gray-500 focus:border-indigo-400"
-                    required
-                  />
-                  <button type="submit" className="btn btn-primary join-item">
-                    <Send className="w-5 h-5" />
-                  </button>
-                </div>
-              </form>
-
-              <div className="flex gap-6 mt-8">
-                <a
-                  href="https://facebook.com/o-learn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
+    <footer className="bg-slate-900 text-slate-400 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid md:grid-cols-4 gap-12 mb-12 text-left">
+          <div className="space-y-4">
+            <span className="text-3xl font-extrabold text-white">Olearn</span>
+            <p className="text-sm leading-relaxed">
+              Empowering learners worldwide through high-quality, accessible
+              education. Master the skills of tomorrow, today.
+            </p>
+          </div>
+          <div>
+            <h5 className="text-white font-bold mb-4">Company</h5>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <NavLink
+                  to="/company/about"
+                  className="hover:text-purple-400 transition-colors block py-1"
                 >
-                  <Facebook className="w-6 h-6" />
-                </a>
-                <a
-                  href="https://twitter.com/o_learn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
+                  About Us
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/company/contact"
+                  className="hover:text-purple-400 transition-colors block py-1"
                 >
-                  <FaXTwitter className="w-6 h-6" />
-                </a>
-                <a
-                  href="https://instagram.com/o.learn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
+                  Contact
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/company/blog"
+                  className="hover:text-purple-400 transition-colors block py-1"
                 >
-                  <Instagram className="w-6 h-6" />
-                </a>
-                <a
-                  href="https://linkedin.com/company/o-learn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
+                  Blog
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/company/careers"
+                  className="hover:text-purple-400 transition-colors block py-1"
                 >
-                  <Linkedin className="w-6 h-6" />
-                </a>
-              </div>
-            </motion.div>
+                  Careers
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5 className="text-white font-bold mb-4">Legal</h5>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <NavLink
+                  to="/legal/terms"
+                  className="hover:text-purple-400 transition-colors block py-1"
+                >
+                  Terms of Use
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/legal/privacy"
+                  className="hover:text-purple-400 transition-colors block py-1"
+                >
+                  Privacy Policy
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5 className="text-white font-bold mb-4">Contact</h5>
+            <p className="text-sm mb-4">
+              Questions or feedback? We'd love to hear from you.
+            </p>
+            <div className="flex gap-4">
+              <a
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-purple-600 transition-colors"
+                href="#"
+              >
+                <Mail className="w-5 h-5 text-white" />
+              </a>
+              <a
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-purple-600 transition-colors"
+                href="#"
+              >
+                <Phone className="w-5 h-5 text-white" />
+              </a>
+            </div>
           </div>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-white/10 py-6 text-center">
-          <p className="text-gray-500 text-sm">
-            Copyright © {new Date().getFullYear()} O-Learn. All rights reserved.
-          </p>
+        <div className="pt-8 border-t border-slate-800 text-center text-xs">
+          © {new Date().getFullYear()} Olearn Platform. All rights reserved.
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 };
 

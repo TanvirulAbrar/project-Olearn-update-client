@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Users, BookOpen, Clock, Star } from "lucide-react";
+import useTheme from "../../hooks/useTheme";
 
 const Statistics = () => {
+  const { theme } = useTheme();
   const [counts, setCounts] = useState({
     students: 0,
     courses: 0,
@@ -77,54 +79,54 @@ const Statistics = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-24 relative overflow-hidden"
+      className="py-24 text-white text-center relative overflow-hidden"
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        backgroundColor: "#6366f1",
+        backgroundImage:
+          "radial-gradient(#ffffff 0.5px, transparent 0.5px), radial-gradient(#ffffff 0.5px, #6366f1 0.5px)",
+        backgroundSize: "20px 20px",
+        backgroundPosition: "0 0, 10px 10px",
       }}
     >
-      <div className="absolute inset-0 opacity-10">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'url(\'data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\')',
-          }}
-        ></div>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl font-extrabold text-white mb-6">
-            Join a Thriving Learning Community
-          </h2>
-          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
-            Thousands of students are already transforming their careers with
-            O-Learn
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <h2
+          className={`text-4xl md:text-5xl font-black ${
+            theme === "dark" ? "text-white" : "text-slate-900"
+          } mb-6`}
+        >
+          Join a Thriving Learning Community
+        </h2>
+        <p
+          className={`text-xl ${
+            theme === "dark" ? "text-white/90" : "text-slate-900/90"
+          } mb-16 max-w-2xl mx-auto`}
+        >
+          Thousands of students are already transforming their careers with
+          O-Learn
+        </p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
-            <div key={index} className="relative group">
-              <div className="absolute inset-0 bg-white/10 backdrop-blur-md rounded-3xl group-hover:bg-white/20 transition-all duration-500"></div>
-
-              <div className="relative bg-white/5 backdrop-blur-xl rounded-3xl p-10 text-center border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:-translate-y-3">
-                <stat.icon
-                  className="w-20 h-20 mx-auto mb-6 text-white/90"
-                  strokeWidth={1.8}
-                />
-
-                <div className="text-6xl font-black text-white mb-3">
-                  {stat.value.toLocaleString()}
-                  <span className="text-4xl font-bold">{stat.suffix}</span>
-                </div>
-
-                <p className="text-xl font-medium text-white/80">
-                  {stat.label}
-                </p>
+            <div
+              key={index}
+              className="bg-base/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 transition-transform hover:-translate-y-2"
+            >
+              <stat.icon className="w-10 h-10 mx-auto mb-4" />
+              <div className="text-4xl font-black mb-1">
+                {stat.value.toLocaleString()}
+                {stat.suffix}
               </div>
+              <div className="text-sm text-white/70">{stat.label}</div>
             </div>
           ))}
+        </div>
+        <div className=" mt-16">
+          <button
+            className={`bg-white ${
+              theme === "dark" ? "text-indigo-600" : "text-indigo-600"
+            } hover:bg-indigo-50 font-bold py-4 px-10 rounded-xl transition-all shadow-xl`}
+          >
+            Get Started Now
+          </button>
         </div>
       </div>
     </section>

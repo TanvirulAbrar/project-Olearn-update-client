@@ -1,15 +1,21 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FileText, ShieldCheck, Users, Gavel } from "lucide-react";
+import useTheme from "../../hooks/useTheme";
 
 const Terms = () => {
   const fadeUp = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
   };
+  const { theme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-16">
+    <div
+      className={`${
+        theme === "dark" ? "bg-base" : "bg-gradient-to-b from-gray-50 to-white"
+      } min-h-screen  py-16`}
+    >
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: -30 }}
@@ -17,7 +23,11 @@ const Terms = () => {
           className="text-center mb-16"
         >
           <FileText className="w-20 h-20 mx-auto text-indigo-600 mb-6" />
-          <h1 className="text-5xl font-extrabold text-gray-900 mb-4">
+          <h1
+            className={`${
+              theme === "dark" ? "text-white" : "text-gray-900"
+            } text-5xl font-extrabold  mb-4`}
+          >
             Terms of Use
           </h1>
           <p className="text-xl text-gray-600">
@@ -30,7 +40,7 @@ const Terms = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="bg-white rounded-3xl shadow-xl p-10 space-y-12"
+          className="bg-base rounded-3xl shadow-xl p-10 space-y-12"
         >
           <section>
             <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center">

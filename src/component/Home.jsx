@@ -10,6 +10,8 @@ import FAQ from "./Home/FAQ";
 import Statistics from "./Home/Statistics";
 import HowItWorks from "./Home/HowItWorks";
 import CTASection from "./Home/CTASection";
+import YourCardStyle from "./Home/YourCardStyle";
+import YourHeaderStyle from "./Home/YourHeaderStyle";
 const Home = () => {
   const axios = useAxios();
   const [courses, setCourses] = useState([]);
@@ -28,16 +30,16 @@ const Home = () => {
 
   return (
     <div className="">
-      <Banner></Banner>
-      <PopularCourses courses={courses}></PopularCourses>
-      <WhyChooseUs></WhyChooseUs>
-      <Testimonials></Testimonials>
-      <CourseCategories></CourseCategories>
-      <TopInstructor></TopInstructor>
-      <FAQ></FAQ>
-      <Statistics></Statistics>
-      <HowItWorks></HowItWorks>
-      <CTASection></CTASection>
+      <Banner />
+      <HowItWorks />
+      <CourseCategories />
+      <CTASection />
+      <PopularCourses courses={courses} />
+      <TopInstructor />
+      <WhyChooseUs />
+      <FAQ />
+      <Testimonials />
+      <Statistics />
     </div>
   );
 };

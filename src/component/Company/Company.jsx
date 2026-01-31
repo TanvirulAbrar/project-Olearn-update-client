@@ -2,35 +2,39 @@ import React, { useEffect } from "react";
 import { useParams, useLocation } from "react-router";
 import { scroller } from "react-scroll";
 import { motion } from "framer-motion";
-import {
-  Users,
-  Mail,
-  Briefcase,
-  BookOpen,
-  ChevronDown,
-  Contact,
-} from "lucide-react";
+import { Users, Mail, Briefcase, BookOpen, ChevronDown } from "lucide-react";
 import { Link } from "react-scroll";
 import AboutUs from "./AboutUs";
 import Careers from "./Careers";
 import BlogTeaser from "./BlogTeaser";
 import Contacts from "./Contacts";
-// import AboutUs from "./company/AboutUs";
-// import Contact from "./company/Contact";
-// import Careers from "./company/Careers";
-// import BlogTeaser from "./company/BlogTeaser";
+import useTheme from "../../hooks/useTheme";
 
 const Company = () => {
   const { id } = useParams();
   const location = useLocation();
 
+  // Animation variants
+  const fadeUp = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  };
+
+  const fadeIn = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.8 } },
+  };
+
   useEffect(() => {
-    const targetId = id || location.hash.replace("#", "");
+    const targetId =
+      id || (location.hash ? location.hash.replace("#", "") : null);
     if (targetId) {
-      scroller.scrollTo(targetId, {
-        smooth: true,
-        duration: 800,
-        offset: -100,
+      requestAnimationFrame(() => {
+        scroller.scrollTo(targetId, {
+          smooth: true,
+          duration: 800,
+          offset: -100,
+        });
       });
     }
   }, [id, location]);
@@ -69,17 +73,25 @@ const Company = () => {
       gradient: "from-pink-500 to-rose-500",
     },
   ];
-
+  const { theme } = useTheme();
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div
+      className={`min-h-screen bg-gradient-to-b ${
+        theme === "dark" ? "from-gray-900 to-gray-800" : "from-gray-50 to-white"
+      }`}
+    >
       {/* Hero Section */}
       <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 opacity-70"></div>
+        <div
+          className={`${theme === "dark" ? "bg-gray-900" : "bg-white"}`}
+        ></div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <motion.h1
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6"
+            className={`${
+              theme === "dark" ? "text-white" : "text-gray-900"
+            } text-5xl md:text-7xl font-extrabold mb-6`}
           >
             Company Center
           </motion.h1>
@@ -100,12 +112,14 @@ const Company = () => {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {companySections.map((section) => (
+            {companySections.map((section, index) => (
               <motion.div
                 key={section.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
                 viewport={{ once: true }}
+                custom={index}
                 className="group"
               >
                 <Link
@@ -113,8 +127,9 @@ const Company = () => {
                   smooth={true}
                   duration={800}
                   offset={-100}
+                  className="cursor-pointer block"
                 >
-                  <div className="relative bg-white rounded-3xl shadow-lg hover:shadow-2xl border border-gray-100 overflow-hidden transition-all duration-500 hover:-translate-y-3 cursor-pointer">
+                  <div className="relative bg-base rounded-3xl shadow-lg hover:shadow-2xl border border-gray-100 overflow-hidden transition-all duration-500 hover:-translate-y-3">
                     <div
                       className={`absolute top-0 left-0 w-full h-2 bg-gradient-to-r ${section.gradient}`}
                     ></div>
@@ -130,12 +145,12 @@ const Company = () => {
                       <h3 className="text-3xl font-bold text-gray-900 mb-4">
                         {section.title}
                       </h3>
-                      <p className="text-lg text-gray-600 mb-8">
+                      <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                         {section.description}
                       </p>
-                      <div className="flex items-center text-indigo-600 font-semibold">
+                      <div className="flex items-center text-indigo-600 font-semibold group-hover:text-indigo-700 transition">
                         Explore Section
-                        <ChevronDown className="ml-2 w-6 h-6 group-hover:translate-y-1 transition" />
+                        <ChevronDown className="ml-2 w-6 h-6 group-hover:translate-y-1 transition-transform" />
                       </div>
                     </div>
                   </div>
@@ -147,7 +162,7 @@ const Company = () => {
       </section>
 
       {/*  Sections */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 ">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-32">
           <div id="about">
             <AboutUs />
@@ -161,15 +176,6 @@ const Company = () => {
           <div id="blog">
             <BlogTeaser />
           </div>
-        </div>
-      </section>
-
-      {/* Note */}
-      <section className="py-16 bg-gray-100">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="text-lg text-gray-700">
-            O-Learn © {new Date().getFullYear()} — Empowering learners worldwide
-          </p>
         </div>
       </section>
     </div>

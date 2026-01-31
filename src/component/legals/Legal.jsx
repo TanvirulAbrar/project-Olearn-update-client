@@ -14,6 +14,7 @@ import Cookies from "./Cookies";
 import Refund from "./Refund";
 import { useParams, useLocation } from "react-router";
 import { toast } from "react-toastify";
+import useTheme from "../../hooks/useTheme";
 
 const Legal = () => {
   const fadeUp = {
@@ -23,6 +24,7 @@ const Legal = () => {
 
   const { id } = useParams();
   const location = useLocation();
+  const { theme, textColor } = useTheme();
 
   useEffect(() => {
     const target =
@@ -80,16 +82,26 @@ const Legal = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div
+      className={`${
+        theme === "dark" ? "bg-gray-900" : "bg-gradient-to-b"
+      } min-h-screen  from-gray-50 to-white dark:from-gray-900 dark:to-gray-800`}
+    >
       {/* Hero Section */}
       <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 opacity-70"></div>
+        <div
+          className={`${
+            theme === "dark"
+              ? "bg-base"
+              : "bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 "
+          } absolute inset-0 opacity-70`}
+        ></div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <motion.h1
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6"
+            className={`text-5xl md:text-7xl font-extrabold ${textColor} dark:text-white mb-6`}
           >
             Legal Center
           </motion.h1>
@@ -97,7 +109,9 @@ const Legal = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto"
+            className={`text-xl md:text-2xl ${
+              theme === "dark" ? "text-gray-300" : "text-gray-600"
+            } max-w-3xl mx-auto`}
           >
             Transparency and trust are at the heart of O-Learn. Review our
             policies below.
@@ -126,7 +140,7 @@ const Legal = () => {
                   offset={-100}
                   className="cursor-pointer block"
                 >
-                  <div className="relative bg-white rounded-3xl shadow-lg hover:shadow-2xl border border-gray-100 overflow-hidden transition-all duration-500 hover:-translate-y-3">
+                  <div className="relative bg-base rounded-3xl shadow-lg hover:shadow-2xl border border-gray-100 overflow-hidden transition-all duration-500 hover:-translate-y-3">
                     <div
                       className={`absolute top-0 left-0 w-full h-2 bg-gradient-to-r ${section.gradient}`}
                     ></div>
@@ -141,14 +155,30 @@ const Legal = () => {
                         />
                       </div>
 
-                      <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                      <h3
+                        className={`text-3xl font-bold ${textColor} dark:text-white mb-4`}
+                      >
                         {section.title}
                       </h3>
-                      <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                      <p
+                        className={`text-lg ${
+                          theme === "dark" ? "text-gray-300" : "text-gray-600"
+                        } mb-8 leading-relaxed`}
+                      >
                         {section.description}
                       </p>
 
-                      <div className="flex items-center text-indigo-600 font-semibold group-hover:text-indigo-700 transition">
+                      <div
+                        className={`flex items-center ${
+                          theme === "dark"
+                            ? "text-purple-400"
+                            : "text-indigo-600"
+                        } font-semibold group-hover:${
+                          theme === "dark"
+                            ? "text-purple-300"
+                            : "text-indigo-700"
+                        } transition`}
+                      >
                         Read Full Policy
                         <ChevronDown className="ml-2 w-6 h-6 group-hover:translate-y-1 transition-transform" />
                       </div>
@@ -162,7 +192,7 @@ const Legal = () => {
       </section>
 
       {/*  Policy Sections */}
-      <section className="py-16 bg-gray-50">
+      <section className="">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 space-y-32">
           <div id="terms">
             <Terms />
@@ -183,7 +213,9 @@ const Legal = () => {
       </section>
 
       {/*  Note */}
-      <section className="py-16 bg-gray-100">
+      <section
+        className={`${theme === "dark" ? "bg-base" : "bg-gray-100"} py-16`}
+      >
         <div className="max-w-4xl mx-auto px-6 text-center">
           <p className="text-lg text-gray-700">
             Last updated:{" "}

@@ -14,8 +14,10 @@ import {
   ChevronRight,
   ChartNoAxesCombined,
 } from "lucide-react";
+import useTheme from "../../hooks/useTheme";
 
 const TopInstructor = () => {
+  const { theme } = useTheme();
   const cardVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: (i) => ({
@@ -34,9 +36,16 @@ const TopInstructor = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl font-bold text-base-800 mb-10">
-            Top Instructors
-          </h2>
+          <div className="text-center mb-16">
+            <h2
+              className={`text-4xl font-extrabold ${
+                theme === "dark" ? "text-white" : "text-slate-900"
+              } mb-4`}
+            >
+              Top Instructors
+            </h2>
+            {/* <div className="h-1.5 w-20 bg-purple-600 mx-auto rounded-full"></div> */}
+          </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
             {[
